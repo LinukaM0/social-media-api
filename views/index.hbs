@@ -1,0 +1,52 @@
+<h1>{{title}}</h1>
+
+<div class="card">
+  <h2>Welcome to Social Media Platform</h2>
+  <p style="margin-bottom: 1.5rem;">A simple yet powerful social media platform built with Express.js</p>
+  
+  <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Features:</h3>
+  <ul style="margin-left: 1.5rem; line-height: 1.8;">
+    <li><strong>User Authentication:</strong> Secure login and registration with JWT tokens</li>
+    <li><strong>Create Posts:</strong> Share your thoughts with the community</li>
+    <li><strong>Image Upload:</strong> Add images to your posts</li>
+    <li><strong>Comments & Likes:</strong> Engage with other posts</li>
+    <li><strong>Pagination:</strong> Browse through posts easily</li>
+    <li><strong>RESTful API:</strong> Full REST API for all operations</li>
+  </ul>
+
+  <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+    <a href="/posts" class="btn">📄 View All Posts (HTML)</a>
+    <a href="/api/posts" class="btn" style="background-color: #3498db;" target="_blank">🔗 View API (JSON)</a>
+    <a href="/auth" class="btn" style="background-color: #27ae60;">Get Started</a>
+  </div>
+</div>
+
+<div class="card">
+  <h3>API Documentation</h3>
+  <p>This platform provides a complete RESTful API with the following endpoints:</p>
+  
+  <h4 style="margin-top: 1rem; margin-bottom: 0.5rem;">Authentication:</h4>
+  <ul style="margin-left: 1.5rem;">
+    <li><strong>POST</strong> /api/auth/register - Register new user</li>
+    <li><strong>POST</strong> /api/auth/login - Login user</li>
+  </ul>
+
+  <h4 style="margin-top: 1rem; margin-bottom: 0.5rem;">Posts (Main Endpoints):</h4>
+  <ul style="margin-left: 1.5rem;">
+    <li><strong>GET</strong> <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">/api/posts</code> - Get all posts (with pagination)</li>
+    <li><strong>GET</strong> <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">/api/posts/:id</code> - Get single post</li>
+    <li><strong>POST</strong> <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">/api/posts</code> - Create post (requires authentication)</li>
+    <li><strong>PUT</strong> <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">/api/posts/:id</code> - Update post (requires authentication)</li>
+    <li><strong>DELETE</strong> <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">/api/posts/:id</code> - Delete post (requires authentication)</li>
+  </ul>
+
+  <h4 style="margin-top: 1rem; margin-bottom: 0.5rem;">Post Interactions:</h4>
+  <ul style="margin-left: 1.5rem;">
+    <li><strong>POST</strong> <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">/api/posts/:id/like</code> - Like a post</li>
+    <li><strong>POST</strong> <code style="background: #f0f0f0; padding: 2px 5px; border-radius: 3px;">/api/posts/:id/comments</code> - Add comment to post</li>
+  </ul>
+
+  <div style="margin-top: 1.5rem; padding: 1rem; background-color: #e8f4f8; border-left: 4px solid #3498db; border-radius: 5px;">
+    <strong>Try it out:</strong> Use the <%= '"View All Posts (HTML)"' %> button to see formatted posts, or the <%= '"View API (JSON)"' %> button to see raw API response.
+  </div>
+</div>

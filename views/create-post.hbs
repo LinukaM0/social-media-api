@@ -1,0 +1,83 @@
+<h1>{{title}}</h1>
+
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+  <div id="alert" class="alert"></div>
+
+  <form id="postForm">
+    <div class="form-group">
+      <label for="title">Post Title</label>
+      <input type="text" id="title" name="title" required placeholder="Enter post title">
+    </div>
+
+    <div class="form-group">
+      <label for="content">Content</label>
+      <textarea id="content" name="content" rows="6" required placeholder="Write your post content here..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Upload Image (Optional)</label>
+      <input type="file" id="image" name="image" accept="image/*">
+    </div>
+
+    <div style="display: flex; gap: 1rem;">
+      <button type="submit" class="btn btn-success">Create Post</button>
+      <a href="/posts" class="btn">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<script>
+  document.getElementById('postForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const token = prompt('Please enter your JWT token:');
+    if (!token) {
+      showAlert('Token required', 'error');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('title', document.getElementById('title').value);
+    formData.append('content', document.getElementById('content').value);
+    
+    const imageFile = document.getElementById('image').files[0];
+    if (imageFile) {
+      formData.append('image', imageFile);
+    }
+
+    try {
+      const response = await fetch('/api/posts', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        },
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        showAlert('Post created successfully!', 'success');
+        setTimeout(() => {
+          window.location.href = '/posts';
+        }, 1500);
+      } else {
+        showAlert(data.message || 'Error creating post', 'error');
+      }
+    } catch (error) {
+      showAlert('Error: ' + error.message, 'error');
+    }
+  });
+
+  function showAlert(message, type) {
+    const alert = document.getElementById('alert');
+    alert.textContent = message;
+    alert.className = 'alert ' + type;
+    alert.style.display = 'block';
+    if (type === 'success') {
+      setTimeout(() => {
+        alert.style.display = 'none';
+      }, 3000);
+    }
+  }
+</script>

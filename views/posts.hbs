@@ -1,0 +1,51 @@
+<h1>{{title}}</h1>
+
+{{#if posts}}
+  {{#each posts}}
+    <div class="card">
+      <h2>{{this.title}}</h2>
+      <div class="post-meta">
+        <p><strong>By:</strong> {{this.author}}</p>
+        <p><strong>Created:</strong> {{this.createdAt}}</p>
+        {{#if this.updatedAt}}
+          <p><em>Updated: {{this.updatedAt}}</em></p>
+        {{/if}}
+      </div>
+      
+      {{#if this.image}}
+        <img src="{{this.image}}" alt="Post image" class="post-image">
+      {{/if}}
+      
+      <p>{{this.content}}</p>
+      
+      <div class="post-meta" style="margin-top: 1rem;">
+        <p>❤️ <strong>{{this.likes}}</strong> likes</p>
+        <p>💬 <strong>{{this.comments.length}}</strong> comments</p>
+      </div>
+
+      <div class="post-actions">
+        <a href="/api/posts/{{this.id}}" class="btn" target="_blank">View Full Post</a>
+      </div>
+    </div>
+  {{/each}}
+
+  {{#if hasNextPage}}
+    <div class="pagination">
+      {{#if hasPrevPage}}
+        <a href="/posts?page={{prevPage}}">← Previous</a>
+      {{/if}}
+      
+      <span class="current">Page {{currentPage}} of {{totalPages}}</span>
+      
+      {{#if hasNextPage}}
+        <a href="/posts?page={{nextPage}}">Next →</a>
+      {{/if}}
+    </div>
+  {{/if}}
+{{else}}
+  <div class="card">
+    <p style="text-align: center; color: #666;">No posts yet. 
+      <a href="/posts/create">Create the first one!</a>
+    </p>
+  </div>
+{{/if}}

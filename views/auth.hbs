@@ -1,0 +1,116 @@
+<h1>{{title}}</h1>
+
+<div style="max-width: 500px; margin: 0 auto;">
+  <div id="alert" class="alert"></div>
+
+  <div class="card">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" name="username" required placeholder="Enter your username">
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" name="password" required placeholder="Enter your password">
+      </div>
+
+      <button type="submit" class="btn btn-success" style="width: 100%;">Login</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2>Register</h2>
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="registerUsername">Username</label>
+        <input type="text" id="registerUsername" name="username" required placeholder="Choose a username">
+      </div>
+
+      <div class="form-group">
+        <label for="registerPassword">Password</label>
+        <input type="password" id="registerPassword" name="password" required placeholder="Create a password">
+      </div>
+
+      <button type="submit" class="btn btn-success" style="width: 100%;">Register</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  // Login Form
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const username = document.getElementById('loginUsername').value;
+    const password = document.getElementById('loginPassword').value;
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        showAlert('Login successful! Token: ' + data.token.substring(0, 20) + '...', 'success');
+        // Store token in localStorage
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('username', data.user.username);
+        
+        setTimeout(() => {
+          window.location.href = '/posts';
+        }, 2000);
+      } else {
+        showAlert(data.message || 'Login failed', 'error');
+      }
+    } catch (error) {
+      showAlert('Error: ' + error.message, 'error');
+    }
+  });
+
+  // Register Form
+  document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const username = document.getElementById('registerUsername').value;
+    const password = document.getElementById('registerPassword').value;
+
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ username, password })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        showAlert('Registration successful! Please login.', 'success');
+        document.getElementById('registerForm').reset();
+        setTimeout(() => {
+          document.getElementById('loginUsername').value = username;
+          document.getElementById('loginPassword').focus();
+        }, 1000);
+      } else {
+        showAlert(data.message || 'Registration failed', 'error');
+      }
+    } catch (error) {
+      showAlert('Error: ' + error.message, 'error');
+    }
+  });
+
+  function showAlert(message, type) {
+    const alert = document.getElementById('alert');
+    alert.textContent = message;
+    alert.className = 'alert ' + type;
+    alert.style.display = 'block';
+  }
+</script>

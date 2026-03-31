@@ -1,0 +1,21 @@
+{
+  "name": "lab-06-express-social-media",
+  "version": "1.0.0",
+  "description": "A social media platform built with Express.js featuring REST API, JWT authentication, and image uploads",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["express", "social-media", "rest-api", "jwt", "handlebars"],
+  "author": "Student",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-handlebars": "^7.1.2",
+    "handlebars": "^4.7.9",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.1.1"
+  }
+}
